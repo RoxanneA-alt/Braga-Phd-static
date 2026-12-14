@@ -264,6 +264,8 @@ git push origin main
 ```
 
 **Important Note for AI Assistants:**
+- **ALWAYS do all edits on the `backup` branch — never edit directly on `main`** unless explicitly instructed by the user. Before making any file changes, check `git branch --show-current` and switch to `backup` (`git checkout backup`) if currently on `main`.
+- Only merge `backup` into `main` and push `main` when ready to deploy to Netlify.
 - When committing and pushing changes, use `required_permissions: ['all']` to ensure git operations work properly
 - Git push operations require authentication and full permissions to succeed
 
@@ -392,8 +394,9 @@ Forms will automatically work once deployed to Netlify.
 2. **Visual accuracy overrides design tokens** if there's a conflict
 3. **Always use Figma MCP** to get both design context AND screenshot
 4. **Test gradients visually** - ensure colors align where sections meet
-5. **Weekly Friday deployments** - only merge backup to main then
-6. **Save Netlify credits** - deploy only once per week
+5. **Always edit on `backup` branch** - check the active branch before editing and switch to `backup` so changes aren't made directly on `main`
+6. **Weekly Friday deployments** - only merge backup to main when ready to deploy
+7. **Save Netlify credits** - deploy only when ready (typically once per week)
 
 ---
 
